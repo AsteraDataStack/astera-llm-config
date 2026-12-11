@@ -2,10 +2,10 @@
 <LLMConfigurations SchemaVersion="2">
   <Defaults>
     <Default Role="Agent" Model="Anthropic.claude-sonnet-5" />
-    <Default Role="Summarization" Model="OpenAi.gpt-5-nano" />
+    <Default Role="Summarization" Model="OpenAi.gpt-6-luna" />
 	<Default Role="Summarization" Provider="Anthropic" Model="Anthropic.claude-haiku-4-5" />
-    <Default Role="Generation" Model="OpenAi.gpt-5" />
-    <Default Role="Completion" Provider="OpenAi" Model="OpenAi.gpt-5" />
+    <Default Role="Generation" Model="OpenAi.gpt-6.1-sol" />
+    <Default Role="Completion" Provider="OpenAi" Model="OpenAi.gpt-6.1-sol" />
     <Default Role="Completion" Provider="Anthropic" Model="Anthropic.claude-sonnet-5" />
     <Default Role="Completion" Provider="Gemini" Model="Gemini.gemini-3.6-flash" />
     <Default Role="Completion" Provider="Together" Model="Together.deepseek-ai/DeepSeek-V4.1-Flash" />
@@ -44,7 +44,7 @@
       </Properties>
     </Model>
 
-    <Model Name="gpt-4o" Provider="OpenAi" InputCost="2.50" OutputCost="10.00" LoopType="ResponsesApi" ReplacementModel="OpenAi.gpt-5" SupportsVision="true" SupportsAttachmentQuality="true" DisplayName="GPT-4o" Description="Deprecated GPT-4o model retained for compatibility">
+    <Model Name="gpt-4o" Provider="OpenAi" InputCost="2.50" OutputCost="10.00" LoopType="ResponsesApi" ReplacementModel="OpenAi.gpt-6.1-sol" SupportsVision="true" SupportsAttachmentQuality="true" DisplayName="GPT-4o" Description="Deprecated GPT-4o model retained for compatibility">
       <Properties>
         <Property Name="context_window" DataType="Integer" DefaultValue="128000" IsContextWindowTokenBudget="true" Description="Total model context window in tokens (input + output budget)." />
         <Property Name="temperature" DataType="Decimal" DefaultValue="1.0" Description="Controls randomness in output. Range: 0.0-2.0" />
@@ -119,7 +119,7 @@
       </Properties>
     </Model>
 
-    <Model Name="gpt-4.1-nano" Provider="OpenAi" InputCost="0.10" OutputCost="0.40" LoopType="ResponsesApi" SupportsVision="true" SupportsAttachmentQuality="true" DisplayName="GPT-4.1 Nano" Description="Ultra-efficient GPT-4.1 for simple tasks">
+    <Model Name="gpt-4.1-nano" Provider="OpenAi" InputCost="0.10" OutputCost="0.40" LoopType="ResponsesApi" ReplacementModel="OpenAi.gpt-6-luna" SupportsVision="true" SupportsAttachmentQuality="true" DisplayName="GPT-4.1 Nano" Description="Deprecated GPT-4.1 Nano model retained for compatibility">
       <Properties>
         <Property Name="context_window" DataType="Integer" DefaultValue="128000" IsContextWindowTokenBudget="true" Description="Total model context window in tokens (input + output budget)." />
         <Property Name="temperature" DataType="Decimal" DefaultValue="1.0" Description="Controls randomness in output. Range: 0.0-2.0" />
@@ -131,7 +131,7 @@
       </Properties>
     </Model>
 
-    <Model Name="gpt-5" Provider="OpenAi" InputCost="1.25" OutputCost="10.00" LoopType="ResponsesApi" SupportsReasoning="true" SupportsVision="true" EnabledByDefault="true" SupportsAttachmentQuality="true" DisplayName="GPT-5" Description="Next generation GPT model with improved capabilities">
+    <Model Name="gpt-5" Provider="OpenAi" InputCost="1.25" OutputCost="10.00" LoopType="ResponsesApi" ReplacementModel="OpenAi.gpt-6.1-sol" SupportsReasoning="true" SupportsVision="true" SupportsAttachmentQuality="true" DisplayName="GPT-5" Description="Deprecated GPT-5 model retained for compatibility">
       <Properties>
         <!-- Reasoning models reject temperature/top_p/frequency_penalty/presence_penalty — API returns 400. https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning -->
         <Property Name="context_window" DataType="Integer" DefaultValue="256000" IsContextWindowTokenBudget="true" Description="Total model context window in tokens (input + output budget)." />
@@ -140,7 +140,7 @@
       </Properties>
     </Model>
 
-    <Model Name="gpt-5-mini" Provider="OpenAi" InputCost="0.25" OutputCost="2.00" LoopType="ResponsesApi" SupportsReasoning="true" EnabledByDefault="true" SupportsVision="true" SupportsAttachmentQuality="true" DisplayName="GPT-5 Mini" Description="Efficient GPT-5 variant">
+    <Model Name="gpt-5-mini" Provider="OpenAi" InputCost="0.25" OutputCost="2.00" LoopType="ResponsesApi" ReplacementModel="OpenAi.gpt-6-luna" SupportsReasoning="true" SupportsVision="true" SupportsAttachmentQuality="true" DisplayName="GPT-5 Mini" Description="Deprecated GPT-5 Mini model retained for compatibility">
       <Properties>
         <!-- Reasoning models reject temperature/top_p/frequency_penalty/presence_penalty — API returns 400. https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning -->
         <Property Name="context_window" DataType="Integer" DefaultValue="256000" IsContextWindowTokenBudget="true" Description="Total model context window in tokens (input + output budget)." />
@@ -149,7 +149,7 @@
       </Properties>
     </Model>
 
-    <Model Name="gpt-5-nano" Provider="OpenAi" InputCost="0.05" OutputCost="0.40" LoopType="ResponsesApi" SupportsReasoning="true" EnabledByDefault="true" SupportsVision="true" SupportsAttachmentQuality="true" DisplayName="GPT-5 Nano" Description="Ultra-efficient GPT-5 for simple tasks">
+    <Model Name="gpt-5-nano" Provider="OpenAi" InputCost="0.05" OutputCost="0.40" LoopType="ResponsesApi" ReplacementModel="OpenAi.gpt-6-luna" SupportsReasoning="true" SupportsVision="true" SupportsAttachmentQuality="true" DisplayName="GPT-5 Nano" Description="Deprecated GPT-5 Nano model retained for compatibility">
       <Properties>
         <!-- Reasoning models reject temperature/top_p/frequency_penalty/presence_penalty — API returns 400. https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning -->
         <Property Name="context_window" DataType="Integer" DefaultValue="128000" IsContextWindowTokenBudget="true" Description="Total model context window in tokens (input + output budget)." />
@@ -158,6 +158,48 @@
       </Properties>
     </Model>
 
+    <Model Name="gpt-4" Provider="OpenAi" InputCost="0.00" OutputCost="0.00" LoopType="ResponsesApi" ReplacementModel="OpenAi.gpt-6.1-sol" DisplayName="GPT-4" Description="Deprecated GPT-4 model retained for compatibility">
+      <Properties>
+        <Property Name="context_window" DataType="Integer" DefaultValue="8192" IsContextWindowTokenBudget="true" Description="Total model context window in tokens (input + output budget)." />
+        <Property Name="max_tokens" DataType="Integer" DefaultValue="4096" Description="Maximum number of tokens to generate." />
+        <Property Name="timeout" DataType="Integer" DefaultValue="120" Description="Request timeout in seconds. Range: 10-600" />
+      </Properties>
+    </Model>
+    <Model Name="gpt-4-turbo" Provider="OpenAi" InputCost="0.00" OutputCost="0.00" LoopType="ResponsesApi" ReplacementModel="OpenAi.gpt-6.1-sol" DisplayName="GPT-4 Turbo" Description="Deprecated GPT-4 Turbo model retained for compatibility">
+      <Properties>
+        <Property Name="context_window" DataType="Integer" DefaultValue="128000" IsContextWindowTokenBudget="true" Description="Total model context window in tokens (input + output budget)." />
+        <Property Name="max_tokens" DataType="Integer" DefaultValue="4096" Description="Maximum number of tokens to generate." />
+        <Property Name="timeout" DataType="Integer" DefaultValue="120" Description="Request timeout in seconds. Range: 10-600" />
+      </Properties>
+    </Model>
+    <Model Name="gpt-4-turbo-2024-04-09" Provider="OpenAi" InputCost="0.00" OutputCost="0.00" LoopType="ResponsesApi" ReplacementModel="OpenAi.gpt-6.1-sol" DisplayName="GPT-4 Turbo 2024-04-09" Description="Deprecated GPT-4 Turbo 2024-04-09 model retained for compatibility">
+      <Properties>
+        <Property Name="context_window" DataType="Integer" DefaultValue="128000" IsContextWindowTokenBudget="true" Description="Total model context window in tokens (input + output budget)." />
+        <Property Name="max_tokens" DataType="Integer" DefaultValue="4096" Description="Maximum number of tokens to generate." />
+        <Property Name="timeout" DataType="Integer" DefaultValue="120" Description="Request timeout in seconds. Range: 10-600" />
+      </Properties>
+    </Model>
+    <Model Name="gpt-4o-2024-05-13" Provider="OpenAi" InputCost="0.00" OutputCost="0.00" LoopType="ResponsesApi" ReplacementModel="OpenAi.gpt-6.1-sol" DisplayName="GPT-4o 2024-05-13" Description="Deprecated GPT-4o 2024-05-13 model retained for compatibility">
+      <Properties>
+        <Property Name="context_window" DataType="Integer" DefaultValue="128000" IsContextWindowTokenBudget="true" Description="Total model context window in tokens (input + output budget)." />
+        <Property Name="max_tokens" DataType="Integer" DefaultValue="4096" Description="Maximum number of tokens to generate." />
+        <Property Name="timeout" DataType="Integer" DefaultValue="120" Description="Request timeout in seconds. Range: 10-600" />
+      </Properties>
+    </Model>
+    <Model Name="gpt-3.5-turbo" Provider="OpenAi" InputCost="0.00" OutputCost="0.00" LoopType="ResponsesApi" ReplacementModel="OpenAi.gpt-6-luna" DisplayName="GPT-3.5 Turbo" Description="Deprecated GPT-3.5 Turbo model retained for compatibility">
+      <Properties>
+        <Property Name="context_window" DataType="Integer" DefaultValue="16385" IsContextWindowTokenBudget="true" Description="Total model context window in tokens (input + output budget)." />
+        <Property Name="max_tokens" DataType="Integer" DefaultValue="4096" Description="Maximum number of tokens to generate." />
+        <Property Name="timeout" DataType="Integer" DefaultValue="120" Description="Request timeout in seconds. Range: 10-600" />
+      </Properties>
+    </Model>
+    <Model Name="gpt-3.5-turbo-0125" Provider="OpenAi" InputCost="0.00" OutputCost="0.00" LoopType="ResponsesApi" ReplacementModel="OpenAi.gpt-6-luna" DisplayName="GPT-3.5 Turbo 0125" Description="Deprecated GPT-3.5 Turbo 0125 model retained for compatibility">
+      <Properties>
+        <Property Name="context_window" DataType="Integer" DefaultValue="16385" IsContextWindowTokenBudget="true" Description="Total model context window in tokens (input + output budget)." />
+        <Property Name="max_tokens" DataType="Integer" DefaultValue="4096" Description="Maximum number of tokens to generate." />
+        <Property Name="timeout" DataType="Integer" DefaultValue="120" Description="Request timeout in seconds. Range: 10-600" />
+      </Properties>
+    </Model>
     <!-- Anthropic Claude Models -->
     <Model Name="claude-fable-5-1" Provider="Anthropic" InputCost="10.00" OutputCost="50.00" LoopType="Standard" SupportsReasoning="true" EnabledByDefault="true" SupportsVision="true" DisplayName="Claude Fable 5.1" Description="Demanding reasoning and long-running agentic work with always-on adaptive thinking">
       <Properties>
