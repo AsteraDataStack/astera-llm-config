@@ -262,7 +262,7 @@
       </Properties>
     </Model>
 
-    <Model Name="claude-sonnet-4-5" Provider="Anthropic" InputCost="3.00" OutputCost="15.00" LoopType="Standard" SupportsReasoning="true" SupportsVision="true" DisplayName="Claude Sonnet 4.5" Description="Previous generation Sonnet">
+    <Model Name="claude-sonnet-4-5" Provider="Anthropic" InputCost="3.00" OutputCost="15.00" LoopType="Standard" ReplacementModel="Anthropic.claude-sonnet-5-5" SupportsReasoning="true" SupportsVision="true" DisplayName="Claude Sonnet 4.5" Description="Previous generation Sonnet">
       <Properties>
         <Property Name="context_window" DataType="Integer" DefaultValue="200000" IsContextWindowTokenBudget="true" Description="Total model context window in tokens (input + output budget)." />
         <Property Name="temperature" DataType="Decimal" DefaultValue="1.0" Description="Controls randomness in output. Range: 0.0-1.0" />
