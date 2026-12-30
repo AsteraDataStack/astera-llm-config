@@ -3,7 +3,7 @@
   <Defaults>
     <Default Role="Agent" Model="Anthropic.claude-sonnet-5" />
     <Default Role="Summarization" Model="OpenAi.gpt-6-luna" />
-    <Default Role="Summarization" Provider="Anthropic" Model="Anthropic.claude-haiku-4-5" />
+    <Default Role="Summarization" Provider="Anthropic" Model="Anthropic.claude-haiku-5-5" />
     <Default Role="Generation" Model="OpenAi.gpt-6.1-sol" />
     <Default Role="Completion" Provider="OpenAi" Model="OpenAi.gpt-6.1-sol" />
     <Default Role="Completion" Provider="Anthropic" Model="Anthropic.claude-sonnet-5" />
@@ -242,7 +242,7 @@
       </Properties>
     </Model>
 
-    <Model Name="claude-opus-5" Provider="Anthropic" InputCost="5.00" OutputCost="25.00" LoopType="Standard" SupportsToolChanges="true" EnabledByDefault="true" DisplayName="Claude Opus 5" Description="Anthropic's most capable Opus model for complex agentic coding and enterprise work">
+    <Model Name="claude-opus-5" Provider="Anthropic" InputCost="5.00" OutputCost="25.00" LoopType="Standard" ReplacementModel="Anthropic.claude-opus-5-5" SupportsToolChanges="true" DisplayName="Claude Opus 5" Description="Anthropic's most capable Opus model for complex agentic coding and enterprise work">
       <Properties>
         <!-- Opus 5 removed temperature/top_p/top_k — API returns 400 if sent. Steer with prompting. -->
         <Property Name="context_window" DataType="Integer" DefaultValue="1000000" IsContextWindowTokenBudget="true" Description="Total model context window in tokens (input + output budget)." />
@@ -260,7 +260,7 @@
       </Properties>
     </Model>
 
-    <Model Name="claude-haiku-4-5" Provider="Anthropic" InputCost="1.00" OutputCost="5.00" LoopType="Standard" EnabledByDefault="true" DisplayName="Claude Haiku 4.5" Description="Fastest and most cost-effective Claude model">
+    <Model Name="claude-haiku-4-5" Provider="Anthropic" InputCost="1.00" OutputCost="5.00" LoopType="Standard" ReplacementModel="Anthropic.claude-haiku-5-5" DisplayName="Claude Haiku 4.5" Description="Fastest and most cost-effective Claude model">
       <Properties>
         <Property Name="context_window" DataType="Integer" DefaultValue="200000" IsContextWindowTokenBudget="true" Description="Total model context window in tokens (input + output budget)." />
         <Property Name="temperature" DataType="Decimal" DefaultValue="1.0" Description="Controls randomness in output. Range: 0.0-1.0" />
@@ -293,7 +293,7 @@
       </Properties>
     </Model>
 
-    <Model Name="claude-haiku-4-5-20251001" Provider="Anthropic" InputCost="0.80" OutputCost="4.00" LoopType="Standard" ReplacementModel="Anthropic.claude-haiku-4-5" DisplayName="Claude Haiku 4.5" Description="Fast and affordable Claude model">
+    <Model Name="claude-haiku-4-5-20251001" Provider="Anthropic" InputCost="0.80" OutputCost="4.00" LoopType="Standard" ReplacementModel="Anthropic.claude-haiku-5-5" DisplayName="Claude Haiku 4.5" Description="Fast and affordable Claude model">
       <Properties>
         <Property Name="context_window" DataType="Integer" DefaultValue="200000" IsContextWindowTokenBudget="true" Description="Total model context window in tokens (input + output budget)." />
         <Property Name="temperature" DataType="Decimal" DefaultValue="1.0" Description="Controls randomness in output. Range: 0.0-1.0" />
